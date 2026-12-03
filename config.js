@@ -35,7 +35,9 @@ module.exports = {
   labels: ['dependencies'],
 
   // Labels for dependency dashboard issues
-  dependencyDashboardLabels: ['dependencies'],
+  dependencyDashboard: {
+    labels: ['dependencies'],
+  },
 
   // Base configuration to extend
   extends: [
@@ -57,6 +59,14 @@ module.exports = {
       description: 'Ignore reusable workflow from alex/.profile that cannot be resolved via digest on Forgejo',
       matchManagers: ['github-actions'],
       matchPackageNames: ['alex/.profile'],
+      enabled: false,
+    },
+    // Same for the local composite action alex/runner-image used in workflows:
+    // it only exists on Forgejo, so github.com lookups return no-result
+    {
+      description: 'Ignore local action alex/runner-image that cannot be resolved via digest on Forgejo',
+      matchManagers: ['github-actions'],
+      matchPackageNames: ['alex/runner-image'],
       enabled: false,
     },
     // Group minor and patch updates for non-major deps
